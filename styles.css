@@ -584,7 +584,7 @@ img.polaroid__img {
 }
 .current {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 .current__status {
@@ -701,7 +701,7 @@ img.polaroid__img {
   .tile--np, .tile--clock, .tile--cricket, .tile--boards, .tile--coffee {
     grid-column: span 12;
   }
-  .current { grid-template-columns: repeat(2, 1fr); }
+  .current { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 
@@ -718,7 +718,6 @@ img.polaroid__img {
   .gallery .polaroid { flex: 0 0 78vw; scroll-snap-align: center; }
   .sticker { top: -14px; right: -10px; width: 76px; height: 76px; }
   .channels a { grid-template-columns: 44px 1fr 24px; gap: 12px; padding: 18px 2px; }
-  .current { grid-template-columns: 1fr; }
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
