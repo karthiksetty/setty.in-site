@@ -548,7 +548,11 @@ img.polaroid__img {
 .tile__link:focus-visible { outline: none; }
 .tile__link:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: var(--radius); }
 .tile__arrow { font-style: normal; font-size: 0.6em; vertical-align: 0.35em; opacity: 0.75; transition: opacity 0.18s ease; }
-.tile--boards:hover .tile__arrow { opacity: 1; }
+.tile:hover .tile__arrow { opacity: 1; }
+.tile--cocoa .tile__link:focus-visible::after { outline-color: var(--paper); }
+/* One line, ending in … if too long, so live text never makes a tile taller */
+.tile__one { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile__label.tile__one { display: inline-block; max-width: 100%; vertical-align: top; }
 /* Last three plays: names as the tile's subline, covers fanned like a hand
    of cards in the corner where the dice sits. Absolutely positioned, so the
    tile stays the height of its neighbours. */

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-20-3" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-20-4" />
 </head>
 <body>
   <!-- ── Header / nav ─────────────────────────────────────────── -->
@@ -217,12 +217,14 @@
           <span class="tile__deco" aria-hidden="true">🎲</span>
         </article>
 
-        <!-- Coffee -->
-        <article class="tile tile--cocoa tile--coffee" aria-label="Coffee">
-          <span class="tile__label">Coffee · Brewing</span>
-          <h3 class="tile__title">Mariana</h3>
-          <p class="tile__sub">Kiss the Hippo · Turrialba, Costa Rica</p>
-          <div class="chips" style="margin-top: 10px;">
+        <!-- Coffee: shows the latest cup from beans.setty.in; Mariana stays if that can't load -->
+        <article class="tile tile--cocoa tile--coffee" aria-labelledby="coffee-title">
+          <span class="tile__label tile__one" id="coffee-label">Coffee · Brewing</span>
+          <h3 class="tile__title tile__one" id="coffee-title">
+            <a class="tile__link" href="https://beans.setty.in" target="_blank" rel="noopener"><span id="coffee-name">Mariana</span> <span class="tile__arrow" aria-hidden="true">↗</span></a>
+          </h3>
+          <p class="tile__sub tile__one" id="coffee-sub">Kiss the Hippo · Turrialba, Costa Rica</p>
+          <div class="chips" id="coffee-chips" style="margin-top: 10px;">
             <span class="chip">Blackcurrant Jam</span>
             <span class="chip">Chocolate</span>
             <span class="chip">Orange</span>
@@ -392,6 +394,62 @@
           list.hidden = false;
         })
         .catch(() => { /* bgg.setty.in unreachable: keep the favourites */ });
+    })();
+  </script>
+
+  <!-- ── Coffee: latest cup from beans.setty.in ──────────── -->
+  <script>
+    (function () {
+      const nameEl = document.getElementById('coffee-name');
+      if (!nameEl || !window.fetch || !window.AbortController) return;
+
+      // Same public, read-only key the bean journal's own pages use.
+      const SUPABASE = 'https://uumvzroswrgqmaeoqajc.supabase.co';
+      const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV1bXZ6cm9zd3JncW1hZW9xYWpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwODAwMDksImV4cCI6MjA4ODY1NjAwOX0.IPfyrSTzVa8gVjAj1wk8KUwDd19_RzBonXOLXxofw0I';
+
+      // "Today" / "Yesterday" / "3d ago", counted in Berlin time like beans.setty.in.
+      const dayLabel = (iso) => {
+        const day = (d) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d));
+        const days = Math.round((day(new Date()) - day(new Date(iso))) / 86400000);
+        return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days + 'd ago';
+      };
+      // "San Agustín, Huila, Colombia" -> "Huila, Colombia"; several origins -> their countries.
+      const region = (origin) => {
+        const list = (Array.isArray(origin) ? origin : []).filter(Boolean);
+        if (list.length === 1) return list[0].split(',').map((x) => x.trim()).slice(-2).join(', ');
+        return [...new Set(list.map((o) => o.split(',').pop().trim()))].join(' & ');
+      };
+
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 6000);
+
+      fetch(SUPABASE + '/rest/v1/recent_cups?select=*&order=drunk_at.desc&limit=1', {
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY },
+        signal: ctrl.signal,
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((rows) => {
+          const cup = Array.isArray(rows) && rows[0];
+          if (!cup || !cup.coffee_name) return;
+
+          const where = cup.place === 'cafe' && cup.cafe_name ? cup.cafe_name : 'At home';
+          document.getElementById('coffee-label').textContent =
+            'Coffee · ' + (cup.drunk_at ? dayLabel(cup.drunk_at) + ' · ' : '') + where;
+          nameEl.textContent = cup.coffee_name;
+          document.getElementById('coffee-sub').textContent =
+            [cup.roaster, region(cup.origin), cup.process].filter(Boolean).join(' · ');
+
+          const chips = document.getElementById('coffee-chips');
+          const flavours = (Array.isArray(cup.flavours) ? cup.flavours : []).filter(Boolean).slice(0, 3);
+          chips.replaceChildren(...flavours.map((f) => {
+            const chip = document.createElement('span');
+            chip.className = 'chip';
+            chip.textContent = f;
+            return chip;
+          }));
+          chips.hidden = flavours.length === 0;
+        })
+        .catch(() => { /* beans.setty.in data unreachable: keep Mariana */ });
     })();
   </script>
 
