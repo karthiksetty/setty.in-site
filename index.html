@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-20" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-20-2" />
 </head>
 <body>
   <!-- ── Header / nav ─────────────────────────────────────────── -->
@@ -219,7 +219,8 @@
             <span class="chip">SETI</span>
             <span class="chip">El Burro</span>
           </div>
-          <ol class="plays" id="boards-plays" aria-label="Recently played" hidden></ol>
+          <p class="tile__sub plays__names" id="boards-names" hidden></p>
+          <ol class="plays" id="boards-plays" aria-hidden="true" hidden></ol>
           <span class="tile__deco" aria-hidden="true">🎲</span>
         </article>
 
@@ -390,13 +391,12 @@
             cover.decoding = 'async';
             if (typeof p.url_thumb === 'string' && p.url_thumb.startsWith('https://')) cover.src = p.url_thumb;
 
-            const label = document.createElement('span');
-            label.className = 'play__name';
-            label.textContent = name;
-
-            li.append(cover, label);
+            li.append(cover);
             list.append(li);
           });
+          const names = document.getElementById('boards-names');
+          names.textContent = plays.slice(0, 3).map((p) => p.name || 'Unknown game').join('\u00a0· ');
+          names.hidden = false;
           label.textContent = 'Tabletop · Recently played';
           list.closest('.tile').classList.add('is-live');
           favs.hidden = true;
