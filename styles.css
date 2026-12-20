@@ -542,7 +542,7 @@ img.polaroid__img {
 
 /* Cricket / board games / coffee */
 .tile--cricket  { grid-column: span 4; min-height: 150px; }
-.tile--boards   { grid-column: span 4; min-height: 150px; padding-right: 70px; }
+.tile--boards   { grid-column: span 4; min-height: 150px; }
 .tile--coffee { grid-column: span 4; min-height: 150px; padding-right: 70px; }
 .tile__sub { font-family: var(--font-body); font-size: 13px; opacity: 0.85; margin-top: 8px; }
 .tile__deco {
@@ -554,33 +554,35 @@ img.polaroid__img {
 .tile__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .tile__link:focus-visible { outline: none; }
 .tile__link:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: var(--radius); }
-.tile--boards:hover .tile__more { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.tile__more {
-  display: inline-block;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.8;
+.tile__arrow { font-style: normal; font-size: 0.6em; vertical-align: 0.35em; opacity: 0.75; transition: opacity 0.18s ease; }
+.tile--boards:hover .tile__arrow { opacity: 1; }
+/* Last three plays: cover with the name underneath, as on bgg.setty.in.
+   Sized so the tile stays the height of its neighbours. */
+.plays {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
 }
-.plays { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.play { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.play { min-width: 0; }
 .play__cover {
-  width: 40px; height: 40px; flex: none;
+  display: block;
+  height: 50px; width: auto; aspect-ratio: 3 / 4;
   border-radius: 6px;
   object-fit: cover;
   background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.25);
   box-shadow: 0 3px 8px rgba(31,20,8,0.18);
 }
-.play__text { display: flex; flex-direction: column; min-width: 0; }
 .play__name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1.15;
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.play__meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; opacity: 0.8; margin-top: 2px; }
+.tile--boards.is-live { padding-bottom: 10px; }
+.tile--boards.is-live .tile__deco { display: none; }
 
 .chip {
   background: rgba(255,255,255,0.18);
@@ -750,6 +752,7 @@ img.polaroid__img {
   /* Phones: photos in a swipeable row */
   .gallery__row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 11vw; gap: 18px; }
   .gallery .polaroid { flex: 0 0 78vw; scroll-snap-align: center; }
+  .tile--boards.is-live { padding-bottom: 15px; }
   .sticker { top: -14px; right: -10px; width: 76px; height: 76px; }
   .channels a { grid-template-columns: 44px 1fr 24px; gap: 12px; padding: 18px 2px; }
 }

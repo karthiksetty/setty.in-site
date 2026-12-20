@@ -211,7 +211,7 @@
         <article class="tile tile--accent tile--boards" aria-labelledby="boards-title">
           <span class="tile__label" id="boards-label">Tabletop · Favourites</span>
           <h3 class="tile__title" id="boards-title">
-            <a class="tile__link" href="https://bgg.setty.in" target="_blank" rel="noopener">Board-game geek</a>
+            <a class="tile__link" href="https://bgg.setty.in" target="_blank" rel="noopener">Board-game geek <span class="tile__arrow" aria-hidden="true">↗</span></a>
           </h3>
           <div class="chips" id="boards-favs">
             <span class="chip">7 Wonders</span>
@@ -220,7 +220,6 @@
             <span class="chip">El Burro</span>
           </div>
           <ol class="plays" id="boards-plays" aria-label="Recently played" hidden></ol>
-          <span class="tile__more" aria-hidden="true">bgg.setty.in ↗</span>
           <span class="tile__deco" aria-hidden="true">🎲</span>
         </article>
 
@@ -370,13 +369,6 @@
       const label = document.getElementById('boards-label');
       if (!list || !window.fetch || !window.AbortController) return;
 
-      const range = (lo, hi, unit) => {
-        if (!lo && !hi) return '';
-        if (!hi || lo === hi) return (lo || hi) + unit;
-        if (!lo) return hi + unit;
-        return lo + '–' + hi + unit;
-      };
-
       const ctrl = new AbortController();
       setTimeout(() => ctrl.abort(), 6000);
 
@@ -385,32 +377,28 @@
         .then((plays) => {
           if (!Array.isArray(plays) || plays.length === 0) return;
           plays.slice(0, 3).forEach((p) => {
+            const name = p.name || 'Unknown game';
             const li = document.createElement('li');
             li.className = 'play';
+            li.title = name;
 
             const cover = document.createElement('img');
             cover.className = 'play__cover';
             cover.alt = '';
-            cover.width = 40; cover.height = 40;
+            cover.width = 60; cover.height = 80;
             cover.loading = 'lazy';
             cover.decoding = 'async';
             if (typeof p.url_thumb === 'string' && p.url_thumb.startsWith('https://')) cover.src = p.url_thumb;
 
-            const text = document.createElement('span');
-            text.className = 'play__text';
-            const name = document.createElement('span');
-            name.className = 'play__name';
-            name.textContent = p.name || 'Unknown game';
-            const meta = document.createElement('span');
-            meta.className = 'play__meta';
-            meta.textContent = [range(p.min_players, p.max_players, 'p'), range(p.min_playtime, p.max_playtime, ' min')]
-              .filter(Boolean).join(' · ');
-            text.append(name, meta);
+            const label = document.createElement('span');
+            label.className = 'play__name';
+            label.textContent = name;
 
-            li.append(cover, text);
+            li.append(cover, label);
             list.append(li);
           });
           label.textContent = 'Tabletop · Recently played';
+          list.closest('.tile').classList.add('is-live');
           favs.hidden = true;
           list.hidden = false;
         })
