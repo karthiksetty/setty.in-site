@@ -314,7 +314,7 @@
     <div class="footer__tag">Building teams &amp; systems that last</div>
   </footer>
 
-  <!-- ── Live clock (true Heidelberg / Europe:Berlin time) ──── -->
+  <!-- ── Live clock (Düsseldorf, Europe/Berlin time) ──────── -->
   <script>
     (function () {
       const clockEl  = document.getElementById('clock');
@@ -326,6 +326,8 @@
       const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
       const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+      const tzNameFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', timeZoneName: 'short' });
+
       function inTZ(date, tz) {
         return new Date(date.toLocaleString('en-US', { timeZone: tz }));
       }
@@ -336,8 +338,9 @@
         const blr = inTZ(now, 'Asia/Kolkata');
         const nyc = inTZ(now, 'America/New_York');
 
-        // Determine offset label (CET / CEST)
-        const tzLabel = hd.getTimezoneOffset() === -120 ? 'CEST' : 'CET';
+        // CET / CEST as observed in Berlin, whatever the visitor's own zone
+        const tzPart = tzNameFmt.formatToParts(now).find((p) => p.type === 'timeZoneName');
+        const tzLabel = tzPart ? tzPart.value : 'CET';
 
         clockEl.innerHTML =
           fmt(hd.getHours()) +
