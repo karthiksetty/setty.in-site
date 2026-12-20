@@ -78,24 +78,32 @@
           </div>
         </div>
 
-        <!-- Polaroid stack -->
-        <div class="polaroids" aria-hidden="true">
-          <figure class="polaroid polaroid--back">
-            <img class="polaroid__img" src="images/cricket.webp" width="640" height="640" loading="lazy" decoding="async" alt="Cricket weekend" style="object-position: center 40%;" />
+        <!-- Polaroid stack (click to see them side by side) -->
+        <div class="polaroids">
+          <figure class="polaroid polaroid--back" aria-hidden="true">
+            <img class="polaroid__img" src="images/cricket.webp" width="640" height="640" loading="lazy" decoding="async" alt="" style="object-position: center 40%;" />
             <figcaption class="polaroid__caption">cricket weekend</figcaption>
           </figure>
 
-          <figure class="polaroid polaroid--front">
+          <figure class="polaroid polaroid--back polaroid--back-right" aria-hidden="true">
+            <img class="polaroid__img" src="images/coffee.webp" width="600" height="800" loading="lazy" decoding="async" alt="" style="object-position: center 55%;" />
+            <figcaption class="polaroid__caption">pour-over hour</figcaption>
+          </figure>
+
+          <figure class="polaroid polaroid--front" aria-hidden="true">
             <span class="washi" aria-hidden="true"></span>
-            <img class="polaroid__img" src="images/avatar.webp" width="640" height="640" decoding="async" alt="Karthik Setty" />
+            <img class="polaroid__img" src="images/avatar.webp" width="640" height="640" decoding="async" alt="" />
             <figcaption class="polaroid__caption polaroid__caption--ink">
               K.S. <span style="color: var(--muted);">·</span> 2026
             </figcaption>
           </figure>
 
-          <div class="sticker">
+          <div class="sticker" aria-hidden="true">
             Düsseldorf
           </div>
+
+          <button class="polaroids__open" type="button" aria-haspopup="dialog" aria-controls="gallery" aria-label="Show all three photos side by side"></button>
+          <span class="polaroids__hint" aria-hidden="true">tap for all three ↗</span>
         </div>
       </div>
     </section>
@@ -324,6 +332,26 @@
     </section>
   </main>
 
+  <!-- ── Photos side by side ──────────────────────────────── -->
+  <dialog class="gallery" id="gallery" aria-label="Photos">
+    <div class="gallery__row">
+      <figure class="polaroid" style="--tilt: -3deg;">
+        <img class="polaroid__img" src="images/cricket.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of a sunny day at the cricket, seen from the stands" style="object-position: center 40%;" />
+        <figcaption class="polaroid__caption">cricket weekend</figcaption>
+      </figure>
+      <figure class="polaroid" style="--tilt: 1.5deg;">
+        <span class="washi" aria-hidden="true"></span>
+        <img class="polaroid__img" src="images/avatar.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustrated portrait of Karthik Setty" />
+        <figcaption class="polaroid__caption polaroid__caption--ink">K.S. <span style="color: var(--muted);">·</span> 2026</figcaption>
+      </figure>
+      <figure class="polaroid" style="--tilt: 3deg;">
+        <img class="polaroid__img" src="images/coffee.webp" width="600" height="800" loading="lazy" decoding="async" alt="Watercolour of Karthik pouring coffee from a glass server into a cup" style="object-position: center 55%;" />
+        <figcaption class="polaroid__caption">pour-over hour</figcaption>
+      </figure>
+    </div>
+    <button class="gallery__close" type="button" aria-label="Close photos">Close ✕</button>
+  </dialog>
+
   <!-- ── Footer ─────────────────────────────────────────────── -->
   <footer class="footer">
     <div class="footer__brand">
@@ -334,6 +362,20 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- ── Photo stack → side by side ──────────────────────── -->
+  <script>
+    (function () {
+      const gallery = document.getElementById('gallery');
+      const open = document.querySelector('.polaroids__open');
+      if (!gallery || !open || typeof gallery.showModal !== 'function') return;
+      open.addEventListener('click', () => gallery.showModal());
+      // Clicking anywhere but a photo (backdrop, gaps, Close) closes it; Esc works natively.
+      gallery.addEventListener('click', (e) => {
+        if (!e.target.closest('.gallery .polaroid')) gallery.close();
+      });
+    })();
+  </script>
 
   <!-- ── Live clock (Düsseldorf, Europe/Berlin time) ──────── -->
   <script>
