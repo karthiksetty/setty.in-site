@@ -511,7 +511,7 @@ img.polaroid__img {
 }
 .current {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .current__status {
@@ -522,7 +522,9 @@ img.polaroid__img {
 }
 .current__title { font-family: var(--font-display); font-size: 20px; line-height: 1.15; margin-top: 4px; }
 .current__author { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--muted); margin-top: 2px; }
-.current__bar { height: 4px; background: rgba(31,20,8,0.10); margin-top: 10px; border-radius: 999px; }
+.current > div { display: flex; flex-direction: column; }
+.current__author { margin-bottom: 10px; }
+.current__bar { height: 4px; background: rgba(31,20,8,0.10); margin-top: auto; border-radius: 999px; }
 .current__bar > span { display: block; height: 100%; border-radius: 999px; }
 
 /* ── Get in touch ──────────────────────────────────────────── */
@@ -626,7 +628,7 @@ img.polaroid__img {
   .tile--np, .tile--clock, .tile--cricket, .tile--boards, .tile--coffee {
     grid-column: span 12;
   }
-  .current { grid-template-columns: 1fr; }
+  .current { grid-template-columns: repeat(2, 1fr); }
   .contact__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 
@@ -638,6 +640,7 @@ img.polaroid__img {
   .polaroid--back { display: none; }
   .sticker { top: -14px; right: -10px; width: 76px; height: 76px; }
   .channels a { grid-template-columns: 44px 1fr 24px; gap: 12px; padding: 18px 2px; }
+  .current { grid-template-columns: 1fr; }
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
