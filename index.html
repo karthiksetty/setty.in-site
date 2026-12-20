@@ -207,15 +207,20 @@
         </article>
 
         <!-- Board games -->
-        <article class="tile tile--accent tile--boards" aria-label="Board games">
-          <span class="tile__label">Tabletop · Favourites</span>
-          <h3 class="tile__title">Board-game geek</h3>
-          <div class="chips">
+        <!-- Shows the last 3 plays from bgg.setty.in; the favourites stay if that can't load -->
+        <article class="tile tile--accent tile--boards" aria-labelledby="boards-title">
+          <span class="tile__label" id="boards-label">Tabletop · Favourites</span>
+          <h3 class="tile__title" id="boards-title">
+            <a class="tile__link" href="https://bgg.setty.in" target="_blank" rel="noopener">Board-game geek</a>
+          </h3>
+          <div class="chips" id="boards-favs">
             <span class="chip">7 Wonders</span>
             <span class="chip">Ultimate Railroads</span>
             <span class="chip">SETI</span>
             <span class="chip">El Burro</span>
           </div>
+          <ol class="plays" id="boards-plays" aria-label="Recently played" hidden></ol>
+          <span class="tile__more" aria-hidden="true">bgg.setty.in ↗</span>
           <span class="tile__deco" aria-hidden="true">🎲</span>
         </article>
 
@@ -356,6 +361,62 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- ── Board games: last 3 plays from bgg.setty.in ─────── -->
+  <script>
+    (function () {
+      const list  = document.getElementById('boards-plays');
+      const favs  = document.getElementById('boards-favs');
+      const label = document.getElementById('boards-label');
+      if (!list || !window.fetch || !window.AbortController) return;
+
+      const range = (lo, hi, unit) => {
+        if (!lo && !hi) return '';
+        if (!hi || lo === hi) return (lo || hi) + unit;
+        if (!lo) return hi + unit;
+        return lo + '–' + hi + unit;
+      };
+
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 6000);
+
+      fetch('https://bgg.setty.in/api/public/recent-plays?limit=3', { signal: ctrl.signal })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((plays) => {
+          if (!Array.isArray(plays) || plays.length === 0) return;
+          plays.slice(0, 3).forEach((p) => {
+            const li = document.createElement('li');
+            li.className = 'play';
+
+            const cover = document.createElement('img');
+            cover.className = 'play__cover';
+            cover.alt = '';
+            cover.width = 40; cover.height = 40;
+            cover.loading = 'lazy';
+            cover.decoding = 'async';
+            if (typeof p.url_thumb === 'string' && p.url_thumb.startsWith('https://')) cover.src = p.url_thumb;
+
+            const text = document.createElement('span');
+            text.className = 'play__text';
+            const name = document.createElement('span');
+            name.className = 'play__name';
+            name.textContent = p.name || 'Unknown game';
+            const meta = document.createElement('span');
+            meta.className = 'play__meta';
+            meta.textContent = [range(p.min_players, p.max_players, 'p'), range(p.min_playtime, p.max_playtime, ' min')]
+              .filter(Boolean).join(' · ');
+            text.append(name, meta);
+
+            li.append(cover, text);
+            list.append(li);
+          });
+          label.textContent = 'Tabletop · Recently played';
+          favs.hidden = true;
+          list.hidden = false;
+        })
+        .catch(() => { /* bgg.setty.in unreachable: keep the favourites */ });
+    })();
+  </script>
 
   <!-- ── Photo stack → side by side ──────────────────────── -->
   <script>
