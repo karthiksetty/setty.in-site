@@ -261,6 +261,7 @@ main, header, footer { position: relative; z-index: 1; }
 img.polaroid__img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1.05;
   object-fit: cover;
   object-position: center top;
