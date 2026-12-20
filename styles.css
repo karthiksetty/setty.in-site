@@ -58,6 +58,7 @@ body::before {
     radial-gradient(circle at 85% 70%, rgba(229,138,26,0.10) 0%, transparent 45%);
 }
 img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 p { margin: 0; }
@@ -546,8 +547,43 @@ img.polaroid__img {
 .tile__sub { font-family: var(--font-body); font-size: 13px; opacity: 0.85; margin-top: 8px; }
 .tile__deco {
   position: absolute; right: 8px; bottom: 4px; font-size: 52px; opacity: 0.9; transform: rotate(-12deg);
+  pointer-events: none;
 }
 .chips { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+/* Board games: whole tile links to bgg.setty.in */
+.tile__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tile__link:focus-visible { outline: none; }
+.tile__link:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: var(--radius); }
+.tile__arrow { font-style: normal; font-size: 0.6em; vertical-align: 0.35em; opacity: 0.75; transition: opacity 0.18s ease; }
+.tile--boards:hover .tile__arrow { opacity: 1; }
+/* Last three plays: cover with the name underneath, as on bgg.setty.in.
+   Sized so the tile stays the height of its neighbours. */
+.plays {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.play { min-width: 0; }
+.play__cover {
+  display: block;
+  height: 50px; width: auto; aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 3px 8px rgba(31,20,8,0.18);
+}
+.play__name {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile--boards.is-live { padding-bottom: 10px; }
+.tile--boards.is-live .tile__deco { display: none; }
+
 .chip {
   background: rgba(255,255,255,0.18);
   padding: 4px 10px;
@@ -584,7 +620,7 @@ img.polaroid__img {
 }
 .current {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 .current__status {
@@ -701,7 +737,7 @@ img.polaroid__img {
   .tile--np, .tile--clock, .tile--cricket, .tile--boards, .tile--coffee {
     grid-column: span 12;
   }
-  .current { grid-template-columns: repeat(2, 1fr); }
+  .current { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 
@@ -716,9 +752,9 @@ img.polaroid__img {
   /* Phones: photos in a swipeable row */
   .gallery__row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 11vw; gap: 18px; }
   .gallery .polaroid { flex: 0 0 78vw; scroll-snap-align: center; }
+  .tile--boards.is-live { padding-bottom: 15px; }
   .sticker { top: -14px; right: -10px; width: 76px; height: 76px; }
   .channels a { grid-template-columns: 44px 1fr 24px; gap: 12px; padding: 18px 2px; }
-  .current { grid-template-columns: 1fr; }
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
