@@ -66,12 +66,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; letter-spacing: -0.02em; }
 main, header, footer { position: relative; z-index: 1; }
 
 /* ── Shared primitives ──────────────────────────────────────── */
-.shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-}
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -246,21 +240,85 @@ main, header, footer { position: relative; z-index: 1; }
 .polaroid--front {
   transform: rotate(3deg);
 }
+.polaroid--back-right {
+  left: auto; right: -34px; top: 44px;
+  width: 250px;
+  transform: rotate(9deg);
+}
+.polaroid--back { transition: transform 0.3s ease; }
+.polaroid--front { transition: transform 0.3s ease; }
+.polaroids:hover .polaroid--back,
+.polaroids:focus-within .polaroid--back { transform: rotate(-11deg) translateX(-14px); }
+.polaroids:hover .polaroid--back-right,
+.polaroids:focus-within .polaroid--back-right { transform: rotate(12deg) translateX(16px); }
+.polaroids:hover .polaroid--front,
+.polaroids:focus-within .polaroid--front { transform: rotate(1deg) translateY(-4px); }
 
-/* Div-based placeholder (back polaroid) */
-.polaroid__img--placeholder {
-  width: 100%;
-  aspect-ratio: 1 / 1.05;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+/* The whole stack is one button that opens the side-by-side view */
+.polaroids__open {
+  position: absolute; inset: -12px;
+  z-index: 5;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.polaroids__open:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.polaroids__hint {
+  position: absolute; left: 0; right: 0; bottom: -96px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-/* Img-based (front polaroid with real photo) */
+/* Side-by-side view */
+.gallery {
+  border: 0; padding: 0; margin: 0;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+.gallery::backdrop { background: rgba(31,20,8,0.78); backdrop-filter: blur(4px); }
+html:has(.gallery[open]) { overflow: hidden; }
+.gallery__row {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(20px, 3vw, 44px);
+  height: 100%;
+  padding: 64px var(--gutter);
+}
+.gallery .polaroid {
+  flex: 0 1 340px;
+  margin: 0;
+  rotate: var(--tilt, 0deg);
+  cursor: default;
+}
+.gallery[open] .polaroid { animation: spread 0.45s cubic-bezier(.2,.8,.2,1) both; }
+.gallery[open] .polaroid:nth-child(2) { animation-delay: 0.05s; }
+.gallery[open] .polaroid:nth-child(3) { animation-delay: 0.1s; }
+@keyframes spread {
+  from { opacity: 0; translate: 0 24px; scale: 0.9; }
+  to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+.gallery .polaroid__caption { font-size: 16px; }
+.gallery__close {
+  position: absolute; top: 18px; right: var(--gutter);
+  padding: 10px 16px;
+  border: 0; border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+}
+.gallery__close:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Polaroid photos */
 img.polaroid__img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1.05;
   object-fit: cover;
   object-position: center top;
@@ -436,7 +494,6 @@ img.polaroid__img {
 .np__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .np__live {
   width: 8px; height: 8px; border-radius: 999px; background: var(--berry);
-  animation: pulse 1.4s ease-in-out infinite;
 }
 .np__body { display: flex; gap: 20px; align-items: center; }
 .np__cover {
@@ -462,7 +519,6 @@ img.polaroid__img {
   display: block; height: 100%; width: 58%;
   background: var(--accent); border-radius: 999px;
 }
-.np__time { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
 
 /* Clock */
 .tile--clock { grid-column: span 5; }
@@ -483,13 +539,13 @@ img.polaroid__img {
 .clock__date { font-family: var(--font-body); font-style: italic; font-size: 14px; opacity: 0.7; }
 .clock__zones { font-family: var(--font-mono); font-size: 11px; opacity: 0.6; }
 
-/* Cricket / board / chocolate */
+/* Cricket / board games / coffee */
 .tile--cricket  { grid-column: span 4; min-height: 150px; }
 .tile--boards   { grid-column: span 4; min-height: 150px; }
 .tile--coffee { grid-column: span 4; min-height: 150px; padding-right: 70px; }
 .tile__sub { font-family: var(--font-body); font-size: 13px; opacity: 0.85; margin-top: 8px; }
-.tile__deco--bat {
-  position: absolute; right: -6px; bottom: -10px; font-size: 78px; opacity: 0.9; transform: rotate(-12deg);
+.tile__deco {
+  position: absolute; right: 8px; bottom: 4px; font-size: 52px; opacity: 0.9; transform: rotate(-12deg);
 }
 .chips { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .chip {
@@ -499,18 +555,10 @@ img.polaroid__img {
   font-size: 11px;
   font-family: var(--font-sans);
 }
-.tile__deco--dice {
-  position: absolute; right: 12px; top: 14px; transform: rotate(12deg);
-}
-.tile__deco--bar {
-  position: absolute; right: -4px; bottom: -8px; opacity: 0.4;
-}
 
 /* Reading */
 .tile--reading { grid-column: span 12; }
 .reading__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.reading__link { font-family: var(--font-sans); font-size: 12px; color: var(--accent); }
-.reading__link:hover { color: var(--accent-deep); }
 .shelf {
   display: flex;
   align-items: flex-end;
@@ -534,17 +582,9 @@ img.polaroid__img {
   font-family: var(--font-display);
   font-size: 13px;
 }
-.shelf__more {
-  margin-left: auto;
-  padding: 0 0 6px 14px;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--muted);
-}
 .current {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .current__status {
@@ -555,7 +595,9 @@ img.polaroid__img {
 }
 .current__title { font-family: var(--font-display); font-size: 20px; line-height: 1.15; margin-top: 4px; }
 .current__author { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--muted); margin-top: 2px; }
-.current__bar { height: 4px; background: rgba(31,20,8,0.10); margin-top: 10px; border-radius: 999px; }
+.current > div { display: flex; flex-direction: column; }
+.current__author { margin-bottom: 10px; }
+.current__bar { height: 4px; background: rgba(31,20,8,0.10); margin-top: auto; border-radius: 999px; }
 .current__bar > span { display: block; height: 100%; border-radius: 999px; }
 
 /* ── Get in touch ──────────────────────────────────────────── */
@@ -649,23 +691,17 @@ img.polaroid__img {
   text-transform: uppercase;
 }
 
-/* ── Animations ─────────────────────────────────────────────── */
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
-}
-
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 960px) {
   .hero__grid { grid-template-columns: 1fr; gap: 56px; }
-  .polaroids { margin-top: 24px; }
+  .polaroids { margin-top: 24px; margin-bottom: 96px; }
   .about__grid { grid-template-columns: 1fr; gap: 24px; }
   .focus { grid-template-columns: 1fr; }
   .note { transform: none !important; }
   .tile--np, .tile--clock, .tile--cricket, .tile--boards, .tile--coffee {
     grid-column: span 12;
   }
-  .current { grid-template-columns: 1fr; }
+  .current { grid-template-columns: repeat(2, 1fr); }
   .contact__grid { grid-template-columns: 1fr; gap: 24px; }
 }
 
@@ -675,8 +711,14 @@ img.polaroid__img {
   .hero__lede { gap: 14px; }
   .hero__lede .squiggle { display: none; }
   .polaroid--back { display: none; }
+  .polaroids { margin-bottom: 34px; }
+  .polaroids__hint { bottom: -34px; }
+  /* Phones: photos in a swipeable row */
+  .gallery__row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 11vw; gap: 18px; }
+  .gallery .polaroid { flex: 0 0 78vw; scroll-snap-align: center; }
   .sticker { top: -14px; right: -10px; width: 76px; height: 76px; }
   .channels a { grid-template-columns: 44px 1fr 24px; gap: 12px; padding: 18px 2px; }
+  .current { grid-template-columns: 1fr; }
 }
 
 /* ── Reduced motion ─────────────────────────────────────────── */
