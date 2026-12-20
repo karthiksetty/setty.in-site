@@ -437,7 +437,6 @@ img.polaroid__img {
 .np__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .np__live {
   width: 8px; height: 8px; border-radius: 999px; background: var(--berry);
-  animation: pulse 1.4s ease-in-out infinite;
 }
 .np__body { display: flex; gap: 20px; align-items: center; }
 .np__cover {
@@ -463,7 +462,6 @@ img.polaroid__img {
   display: block; height: 100%; width: 58%;
   background: var(--accent); border-radius: 999px;
 }
-.np__time { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
 
 /* Clock */
 .tile--clock { grid-column: span 5; }
@@ -648,12 +646,6 @@ img.polaroid__img {
   letter-spacing: 0.18em;
   color: var(--muted);
   text-transform: uppercase;
-}
-
-/* ── Animations ─────────────────────────────────────────────── */
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */
