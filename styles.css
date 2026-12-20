@@ -66,12 +66,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; letter-spacing: -0.02em; }
 main, header, footer { position: relative; z-index: 1; }
 
 /* ── Shared primitives ──────────────────────────────────────── */
-.shell {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-}
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -247,17 +241,7 @@ main, header, footer { position: relative; z-index: 1; }
   transform: rotate(3deg);
 }
 
-/* Div-based placeholder (back polaroid) */
-.polaroid__img--placeholder {
-  width: 100%;
-  aspect-ratio: 1 / 1.05;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Img-based (front polaroid with real photo) */
+/* Polaroid photos */
 img.polaroid__img {
   display: block;
   width: 100%;
@@ -482,13 +466,13 @@ img.polaroid__img {
 .clock__date { font-family: var(--font-body); font-style: italic; font-size: 14px; opacity: 0.7; }
 .clock__zones { font-family: var(--font-mono); font-size: 11px; opacity: 0.6; }
 
-/* Cricket / board / chocolate */
+/* Cricket / board games / coffee */
 .tile--cricket  { grid-column: span 4; min-height: 150px; }
 .tile--boards   { grid-column: span 4; min-height: 150px; }
 .tile--coffee { grid-column: span 4; min-height: 150px; padding-right: 70px; }
 .tile__sub { font-family: var(--font-body); font-size: 13px; opacity: 0.85; margin-top: 8px; }
-.tile__deco--bat {
-  position: absolute; right: -6px; bottom: -10px; font-size: 78px; opacity: 0.9; transform: rotate(-12deg);
+.tile__deco {
+  position: absolute; right: 8px; bottom: 4px; font-size: 52px; opacity: 0.9; transform: rotate(-12deg);
 }
 .chips { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .chip {
@@ -498,18 +482,10 @@ img.polaroid__img {
   font-size: 11px;
   font-family: var(--font-sans);
 }
-.tile__deco--dice {
-  position: absolute; right: 12px; top: 14px; transform: rotate(12deg);
-}
-.tile__deco--bar {
-  position: absolute; right: -4px; bottom: -8px; opacity: 0.4;
-}
 
 /* Reading */
 .tile--reading { grid-column: span 12; }
 .reading__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.reading__link { font-family: var(--font-sans); font-size: 12px; color: var(--accent); }
-.reading__link:hover { color: var(--accent-deep); }
 .shelf {
   display: flex;
   align-items: flex-end;
@@ -532,14 +508,6 @@ img.polaroid__img {
   white-space: nowrap;
   font-family: var(--font-display);
   font-size: 13px;
-}
-.shelf__more {
-  margin-left: auto;
-  padding: 0 0 6px 14px;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--muted);
 }
 .current {
   display: grid;
