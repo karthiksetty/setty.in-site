@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-24" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-30" />
 
   <!-- Scroll animations: only when the browser can and the visitor hasn't asked for reduced
        motion. If the reveal script below never runs, everything is shown after 2.5 s. -->
@@ -248,15 +248,56 @@
             <span class="tile__label" style="color: var(--accent);">On the shelf</span>
           </div>
 
-          <div class="shelf" aria-hidden="true">
-            <div class="spine" style="width: 36px; height: 145px; background: var(--leaf);"><span>Rework</span></div>
-            <div class="spine" style="width: 48px; height: 159px; background: var(--ink);"><span>Microtrends</span></div>
-            <div class="spine" style="width: 30px; height: 200px; background: var(--berry);"><span>Think Faster, Talk Smarter</span></div>
-            <div class="spine" style="width: 42px; height: 190px; background: #1B3A6B;"><span>The World: A Brief Introduction</span></div>
-            <div class="spine" style="width: 26px; height: 192px; background: var(--cocoa);"><span>Seven Myths About Money</span></div>
-            <div class="spine" style="width: 36px; height: 148px; background: var(--accent);"><span>Rewired</span></div>
-            <div class="spine" style="width: 28px; height: 189px; background: #7A1F4B;"><span>Love Is the Killer App</span></div>
-            <div class="spine" style="width: 34px; height: 214px; background: #2D6A6A;"><span>How to Teach Economics to Your Dog</span></div>
+          <!-- Hover or tap a book to turn it and see its cover -->
+          <div class="shelf" role="group" aria-label="Bookshelf">
+            <button class="book" type="button" style="--w: 36px; --h: 145px; --c: var(--leaf);" aria-pressed="false" aria-label="Rework by Jason Fried &amp; David Heinemeier Hansson">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Rework</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Rework</span><span class="book__orn">✦</span><span class="book__author">Jason Fried &amp; David Heinemeier Hansson</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 48px; --h: 159px; --c: var(--ink);" aria-pressed="false" aria-label="Microtrends by Mark Penn">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Microtrends</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Microtrends</span><span class="book__orn">✦</span><span class="book__author">Mark Penn</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 30px; --h: 200px; --c: var(--berry);" aria-pressed="false" aria-label="Think Faster, Talk Smarter by Matt Abrahams">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Think Faster, Talk Smarter</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Think Faster, Talk Smarter</span><span class="book__orn">✦</span><span class="book__author">Matt Abrahams</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 42px; --h: 190px; --c: #1B3A6B;" aria-pressed="false" aria-label="The World: A Brief Introduction by Richard Haass">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>The World: A Brief Introduction</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">The World: A Brief Introduction</span><span class="book__orn">✦</span><span class="book__author">Richard Haass</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 26px; --h: 192px; --c: var(--cocoa);" aria-pressed="false" aria-label="Seven Myths About Money by Rob Dix">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Seven Myths About Money</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Seven Myths About Money</span><span class="book__orn">✦</span><span class="book__author">Rob Dix</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 36px; --h: 148px; --c: var(--accent);" aria-pressed="false" aria-label="Rewired by Eric Lamarre &amp; Kate Smaje" data-current>
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Rewired</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Rewired</span><span class="book__orn">✦</span><span class="book__author">Eric Lamarre &amp; Kate Smaje</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 28px; --h: 189px; --c: #7A1F4B;" aria-pressed="false" aria-label="Love Is the Killer App by Tim Sanders">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>Love Is the Killer App</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">Love Is the Killer App</span><span class="book__orn">✦</span><span class="book__author">Tim Sanders</span></span>
+              </span>
+            </button>
+            <button class="book" type="button" style="--w: 34px; --h: 214px; --c: #2D6A6A;" aria-pressed="false" aria-label="How to Teach Economics to Your Dog by Aaron Hayes">
+              <span class="book__box">
+                <span class="book__spine" aria-hidden="true"><span>How to Teach Economics to Your Dog</span></span>
+                <span class="book__cover" aria-hidden="true"><span class="book__title">How to Teach Economics to Your Dog</span><span class="book__orn">✦</span><span class="book__author">Aaron Hayes</span></span>
+              </span>
+            </button>
           </div>
 
           <div class="current">
@@ -478,6 +519,66 @@
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
       root.classList.add('motion-ready');
+    })();
+  </script>
+
+  <!-- ── Bookshelf: books turn to show their cover ──────── -->
+  <script>
+    (function () {
+      const shelf = document.querySelector('.shelf');
+      if (!shelf) return;
+      const books = [...shelf.querySelectorAll('.book')];
+      let lastPointer = 'mouse';
+      let touched = false;
+
+      // Keep a turned cover inside the shelf (the first and last books would poke out).
+      const place = (book) => {
+        const d = book.offsetHeight * 0.66;
+        const centre = book.offsetLeft + book.offsetWidth / 2;
+        let shift = 0;
+        if (centre - d / 2 < 0) shift = d / 2 - centre;
+        if (centre + d / 2 > shelf.clientWidth) shift = shelf.clientWidth - (centre + d / 2);
+        book.style.setProperty('--shift', shift + 'px');
+      };
+      const open = (book) => {
+        books.forEach((b) => b !== book && close(b));
+        place(book);
+        book.classList.add('is-open');
+        book.setAttribute('aria-pressed', 'true');
+      };
+      const close = (book) => {
+        book.classList.remove('is-open');
+        book.setAttribute('aria-pressed', 'false');
+      };
+
+      books.forEach((book) => {
+        book.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; touched = true; });
+        // Mouse: hovering turns the book, leaving turns it back.
+        book.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { touched = true; open(book); } });
+        book.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(book); });
+        // Touch and keyboard: tap / Enter toggles.
+        book.addEventListener('click', (e) => {
+          if (e.detail !== 0 && lastPointer === 'mouse') return;
+          touched = true;
+          book.classList.contains('is-open') ? close(book) : open(book);
+        });
+      });
+      document.addEventListener('click', (e) => { if (!shelf.contains(e.target)) books.forEach(close); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') books.forEach(close); });
+
+      // A one-time hint that the books can be turned: the current read shows its cover for a moment.
+      const current = shelf.querySelector('[data-current]');
+      if (!current || !document.documentElement.classList.contains('motion')) return;
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => {
+          if (touched) return;
+          open(current);
+          setTimeout(() => { if (!touched || current.matches(':hover')) close(current); }, 1700);
+        }, 1700);
+      }, { threshold: 0.6 });
+      io.observe(shelf);
     })();
   </script>
 
