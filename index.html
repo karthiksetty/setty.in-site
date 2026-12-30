@@ -575,7 +575,8 @@
         setTimeout(() => {
           if (touched) return;
           open(current);
-          setTimeout(() => { if (!touched || current.matches(':hover')) close(current); }, 1700);
+          // Turn it back unless the visitor has since touched a book or is hovering this one.
+          setTimeout(() => { if (!touched && !current.matches(':hover')) close(current); }, 1700);
         }, 1700);
       }, { threshold: 0.6 });
       io.observe(shelf);
